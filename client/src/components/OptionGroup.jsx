@@ -25,11 +25,6 @@ const OptionGroup = ({
         const isSelected =
             selected[modifierGroup.listName] === option.name;
 
-        // setSelected(prev => ({
-        //     ...prev,
-        //     [modifierGroup.listName]:
-        //         isSelected ? null : option.name
-        // }));
         setSelected(prev => ({
             ...prev,
             [modifierGroup.listName]:
@@ -102,11 +97,6 @@ const OptionGroup = ({
         </div>
     );
 
-    // const isShippingLater =
-    //     ["physical copies", "save my negatives"].includes(
-    //         title?.trim().toLowerCase()
-    //     );
-
     return (
         <>
             {/* Desktop */}
@@ -114,7 +104,6 @@ const OptionGroup = ({
 
                 <h1 className="font-atkinson-bold text-[var(--color-pink)] text-[0.8vw] tracking-wider mt-5 uppercase">
                     {title}
-                    {/* {isShippingLater && " - INVOICE FOR SHIPPING LATER"} */}
                     {isRequired && (
                         <span className="text-red-500 ml-2 lowercase">
                             * required
@@ -132,7 +121,6 @@ const OptionGroup = ({
 
                 <h1 className="font-atkinson-bold text-[var(--color-pink)] text-[12px] tracking-wider mt-5 uppercase">
                     {title}
-                    {/* {isShippingLater && " - INVOICE FOR SHIPPING LATER"} */}
                     {isRequired && (
                         <span className="text-red-500 ml-2 lowercase">
                             * required

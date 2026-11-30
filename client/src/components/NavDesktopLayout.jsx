@@ -8,7 +8,7 @@ import { Outlet } from "react-router-dom";
 
 const NavDesktopLayout = ({ products, colorProducts, merchandiseProducts }) => {
     const navigate = useNavigate();
-    const { cart } = useCart();
+    const { cart, openCart } = useCart();
 
     const totalItems = cart.reduce((total, item) => {
         return total + item.quantity;
@@ -22,13 +22,18 @@ const NavDesktopLayout = ({ products, colorProducts, merchandiseProducts }) => {
                 <div className="relative w-full max-w-[40vw] flex flex-col items-center">
 
                     <div className="relative w-full flex justify-center">
-                        {/* <img src={navTitle} alt="5R Photo Lab" className="w-[24vw]"/> */}
-                        <img src={navTitleVector} alt="5R Photo Lab" className="w-[24vw]"/>
+                        <img src={navTitleVector} alt="5R Photo Lab" className="w-[24vw]" />
 
 
-                        <button
+                        {/* <button
                             className="absolute -right-[2.9vw] -bottom-[1vw] cursor-pointer"
                             onClick={() => navigate("/cart")}
+                        > */}
+                        <button
+                            type="button"
+                            className="absolute -right-[2.9vw] -bottom-[1vw] cursor-pointer"
+                            onClick={openCart}
+                            aria-label="Open shopping cart"
                         >
                             <img src={cartIcon} alt="Shopping Cart" className="w-[2.188vw] cursor-pointer" />
 

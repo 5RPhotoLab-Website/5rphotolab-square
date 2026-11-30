@@ -9,7 +9,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const ProductDetailsPage = ({ products, merchandiseProducts }) => {
     const { id } = useParams();
-    const { addProduct } = useCart();
+    const { addProduct, openCart } = useCart();
     const navigate = useNavigate();
     const [isAdded, setIsAdded] = useState(false);
     const [product, setProduct] = useState(null);
@@ -273,13 +273,16 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
 
         setIsAdded(true);
 
+        // Open cart drawer after successful addition
+        openCart();
+
         setTimeout(() => {
             setIsAdded(false);
         }, 2000);
     };
 
 
-    if (!product) return <div className="text-center p-30">Loading...</div>;
+    if (!product) return <div className="text-center min-h-screen flex items-center justify-center">Loading...</div>;
     const isMerch = merchandiseProducts?.some(m => m.id === product.id);
 
 
