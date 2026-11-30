@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import HelpfulInformation from '../components/HelpfulInformation';
 import OptionGroup from '../components/OptionGroup';
 import ItemCounter from '../components/ItemCounter';
@@ -16,6 +16,7 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
     const [quantity, setQuantity] = useState(1);
     const [selected, setSelected] = useState({});
     const [showNegativesError, setShowNegativesError] = useState(false);
+    const mobileNegativesRef = useRef(null);
 
 
     // -----------------------------------------
@@ -185,6 +186,16 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
             !selected[saveNegativesGroup.listName]
         ) {
             setShowNegativesError(true);
+
+            if (window.innerWidth < 768) {
+                requestAnimationFrame(() => {
+                    mobileNegativesRef.current?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+                });
+            }
+
             return;
         }
 
@@ -408,7 +419,7 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
                         isProductType={true}
                     />
                 )}
-                {product.modifiers?.map((modifierGroup) => (
+                {/* {product.modifiers?.map((modifierGroup) => (
                     <OptionGroup
                         key={modifierGroup.listName}
                         title={modifierGroup.listName}
@@ -417,7 +428,27 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
                         setSelected={setSelected}
                         showError={showNegativesError}
                     />
-                ))}
+                ))} */}
+                {product.modifiers?.map((modifierGroup) => {
+                    const isSaveNegatives =
+                        modifierGroup.listName?.trim().toLowerCase() ===
+                        "save my negatives";
+
+                    return (
+                        <div
+                            key={modifierGroup.listName}
+                            ref={isSaveNegatives ? mobileNegativesRef : null}
+                        >
+                            <OptionGroup
+                                title={modifierGroup.listName}
+                                modifierGroup={modifierGroup}
+                                selected={selected}
+                                setSelected={setSelected}
+                                showError={showNegativesError}
+                            />
+                        </div>
+                    );
+                })}
 
                 <div className="mb-8">
                     <HelpfulInformation page="product-details" product={product} />
