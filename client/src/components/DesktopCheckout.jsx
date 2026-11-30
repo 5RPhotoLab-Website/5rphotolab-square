@@ -259,7 +259,7 @@ const DesktopCheckout = ({ cart, checkoutTotal, total, estimatedTax, shippingFee
 
                 {shippingFee > 0 && (
                     <div className="flex justify-between">
-                        <span>Return Shipping</span>
+                        <span>Shipping to You</span>
                         <span>${shippingFee.toFixed(2)}</span>
                     </div>
                 )}

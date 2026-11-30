@@ -1,17 +1,18 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import ItemCart from "../components/ItemCart.jsx";
 import HelpfulInformation from "../components/HelpfulInformation.jsx";
 import { useNavigate } from "react-router-dom";
 import { useCart } from '../context/CartContext';
 import { getReturnShippingFee } from "../hooks/shipping.js";
 
-const TAX_RATE = 0.08875;
 
 const YourCartPage = ({ merchandiseProducts }) => {
     const navigate = useNavigate();
     const { cart, removeProduct, addProduct, sessionId } = useCart();
     const [notes, setNotes] = useState("");
     const [loading, setLoading] = useState(false);
+    const [updating, setUpdating] = useState(false);
+    const updatingRef = useRef(false);
     const [error, setError] = useState(null);
 
     const totalItems = cart.reduce((total, product) => total + product.quantity, 0);
@@ -19,7 +20,23 @@ const YourCartPage = ({ merchandiseProducts }) => {
     const shippingFee = getReturnShippingFee(cart, merchandiseProducts);
     const estimatedTotal = orderTotal + shippingFee;
 
+    const handleUpdateProduct = async (product) => {
+        if (updatingRef.current || loading) return false;
+
+        updatingRef.current = true;
+        setUpdating(true);
+
+        try {
+            return await addProduct(product);
+        } finally {
+            updatingRef.current = false;
+            setUpdating(false);
+        }
+    };
+
     const handleCheckout = async () => {
+        if (loading || updatingRef.current || cart.length === 0) return;
+
         setLoading(true);
         setError(null);
         navigate("/checkout");
@@ -58,7 +75,7 @@ const YourCartPage = ({ merchandiseProducts }) => {
                                         key={product.product_id + JSON.stringify(product.modifiers)}
                                         product={product}
                                         removeProduct={removeProduct}
-                                        addProduct={addProduct}
+                                        addProduct={handleUpdateProduct}
                                     />
                                 ))
                             )}
@@ -68,10 +85,6 @@ const YourCartPage = ({ merchandiseProducts }) => {
                     </div>
 
                     <div className="ml-auto max-w-[26.042vw]">
-                        {/* <div className="flex justify-between mt-10 tracking-wider font-atkinson-bold text-[0.8vw]">
-                            <h1 className="text-[var(--color-pink)]">Estimated order total</h1>
-                            <p>${orderTotal.toFixed(2)}</p>
-                        </div> */}
                         <div className="mt-10 tracking-wider font-atkinson-bold text-[0.8vw]">
                             <div className="flex justify-between">
                                 <p>Subtotal</p>
@@ -86,7 +99,7 @@ const YourCartPage = ({ merchandiseProducts }) => {
                                     </div>
                                     <div>
                                         <p className="font-atkinson-regular text-[0.6vw] tracking-wider">
-                                            Flat-rate shipping for mailing your negatives, <br/> prints, or merchandise to your address.
+                                            Flat-rate shipping for mailing your negatives, <br /> prints, or merchandise to your address.
                                         </p>
                                     </div>
                                 </div>
@@ -106,13 +119,13 @@ const YourCartPage = ({ merchandiseProducts }) => {
                         {/* Checkout Actions */}
                         <div className="mt-14 flex justify-between mb-8 gap-5">
                             <button
-                                className='w-[13vw] py-[0.5vh] border-4 rounded-[10px] bg-[var(--color-blue)] tracking-wider text-[0.8vw] font-atkinson-regular disabled:opacity-50 cursor-pointer'
+                                className='w-[13vw] py-[0.5vh] border-4 rounded-[10px] bg-[var(--color-blue)] tracking-wider text-[0.8vw] font-atkinson-regular disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer'
                                 style={{ boxShadow: "0px 4px 0px rgba(33, 31, 34, 1)" }}
                                 onClick={handleCheckout}
-                                disabled={loading || cart.length === 0}
+                                disabled={loading || updating || cart.length === 0}
                             >
                                 <span className='font-atkinson-bold text-white'>
-                                    {loading ? "Redirecting..." : "Continue to payment"}
+                                    {loading ? "Redirecting..." : updating ? "Updating cart..." : "Continue to payment"}
                                 </span>
                             </button>
                             <button
@@ -126,8 +139,6 @@ const YourCartPage = ({ merchandiseProducts }) => {
                     </div>
                 </div>
             </div>
-
-
 
 
 
@@ -155,7 +166,7 @@ const YourCartPage = ({ merchandiseProducts }) => {
                             key={product.product_id + JSON.stringify(product.modifiers)}
                             product={product}
                             removeProduct={removeProduct}
-                            addProduct={addProduct}
+                            addProduct={handleUpdateProduct}
                         />
                     ))
                 )}
@@ -163,13 +174,13 @@ const YourCartPage = ({ merchandiseProducts }) => {
                 {/* Quick Actions */}
                 <div className="mt-10 flex justify-between mb-8">
                     <button
-                        className='w-[55vw] h-[35px] border-4 rounded-[10px] bg-[var(--color-blue)] tracking-wider text-[12px] font-atkinson-regular disabled:opacity-50'
+                        className='w-[55vw] h-[35px] border-4 rounded-[10px] bg-[var(--color-blue)] tracking-wider text-[12px] font-atkinson-regular disabled:opacity-50 disabled:cursor-not-allowed'
                         style={{ boxShadow: "0px 4px 0px rgba(33, 31, 34, 1)" }}
                         onClick={handleCheckout}
-                        disabled={loading || cart.length === 0}
+                        disabled={loading || updating || cart.length === 0}
                     >
                         <span className='font-atkinson-bold text-white'>
-                            {loading ? "Redirecting..." : "Continue to payment"}
+                            {loading ? "Redirecting..." : updating ? "Updating cart..." : "Continue to payment"}
                         </span>
                     </button>
                     <button
@@ -181,10 +192,6 @@ const YourCartPage = ({ merchandiseProducts }) => {
                     </button>
                 </div>
 
-                {/* <div className="flex justify-between mt-10 tracking-wider font-atkinson-bold text-[14px]">
-                    <h1 className="text-[var(--color-pink)]">Estimated order total</h1>
-                    <p>${orderTotal.toFixed(2)}</p>
-                </div> */}
                 <div className="mt-10 tracking-wider font-atkinson-bold text-[14px]">
                     <div className="flex justify-between">
                         <p>Subtotal</p>

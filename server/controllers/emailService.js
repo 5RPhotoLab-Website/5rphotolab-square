@@ -32,7 +32,7 @@ const emailHtml = (receiptUrl) => `
             <p style="font-size: 14px; color: #000000;">
             Please download, print, and fill out our ORDER FORM. (If you prefer, write your name on a piece of paper with your order number.) Put the form and your film in a zip-loc bag, then put the bag in a padded mailer or a box with ample packing material. Address your shipment to:
             </p>
-            <p style="font-size: 14px; color: #000000;">
+            <p style="font-size: 14px;">
                 5R Photo Lab<br>
                 <a
                     href="https://www.google.com/maps/search/?api=1&amp;query=31+Washington+Square+West+Suite+3R-C+New+York+NY+10011"

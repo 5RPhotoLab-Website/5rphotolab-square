@@ -7,6 +7,10 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 export const CartProvider = ({ children }) => {
     const [cart, setCart] = useState([]); // cart = array of products
     const [sessionId, setSessionId] = useState(null);
+    const [isCartOpen, setIsCartOpen] = useState(false);
+
+    const openCart = () => setIsCartOpen(true);
+    const closeCart = () => setIsCartOpen(false);
 
     // Initialize session
     useEffect(() => {
@@ -38,30 +42,6 @@ export const CartProvider = ({ children }) => {
     }, [sessionId]);
 
     // Add or update a product
-    // const addProduct = async (product) => {
-    //     if (!sessionId) return;
-
-    //     try {
-    //         const res = await fetch(`${API_BASE_URL}/api/cart/add`, {
-    //             method: "POST",
-    //             headers: {
-    //                 "Content-Type": "application/json",
-    //                 "x-session-id": sessionId,
-    //             },
-    //             body: JSON.stringify(product),
-    //         });
-
-    //         if (res.ok) {
-    //             const data = await res.json();
-
-    //             // ✅ Replace entire cart from backend
-    //             setCart(data.cart.cart_data.products || []);
-    //         }
-    //     } catch (err) {
-    //         console.error("Failed to add product:", err);
-    //     }
-    // };
-
     const addProduct = async (product) => {
         if (!sessionId) {
             return false;
@@ -136,7 +116,7 @@ export const CartProvider = ({ children }) => {
 
     return (
         <CartContext.Provider
-            value={{ cart, addProduct, removeProduct, sessionId, refreshCart }}
+            value={{ cart, addProduct, removeProduct, sessionId, refreshCart, isCartOpen, openCart, closeCart }}
         >
             {children}
         </CartContext.Provider>

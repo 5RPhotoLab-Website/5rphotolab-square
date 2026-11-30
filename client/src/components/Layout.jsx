@@ -1,8 +1,14 @@
+
 import Footer from "./Footer";
 import NavDesktopLayout from "./NavDesktopLayout";
 import NavMobileLayout from "./NavMobileLayout";
+import CartDrawer from "./CartDrawer";
 
-const Layout = ({ products, colorProducts, merchandiseProducts }) => {
+const Layout = ({
+    products,
+    colorProducts,
+    merchandiseProducts
+}) => {
     return (
         <div>
             {/* Desktop */}
@@ -25,10 +31,13 @@ const Layout = ({ products, colorProducts, merchandiseProducts }) => {
                 <Footer />
             </div>
 
+            {/* Global Cart Drawer */}
+            <CartDrawer
+                merchandiseProducts={merchandiseProducts}
+            />
+
         </div>
     );
 };
 
 export default Layout;
-
-

@@ -9,7 +9,7 @@ const NavMobileLayout = ({ products, colorProducts, merchandiseProducts }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === "/";
-  const { cart } = useCart();
+  const { cart, openCart } = useCart();
 
   const totalItems = cart.reduce((total, item) => {
     return total + item.quantity;
@@ -21,19 +21,21 @@ const NavMobileLayout = ({ products, colorProducts, merchandiseProducts }) => {
       {/* Mobile */}
       <div className="p-2">
         <div className='relative flex justify-center p-2'>
-          {/* <img
-            src={navTitle}
-            className={isHome ? "pt-2" : ""}
-            alt="5R Photo Lab"
-          /> */}
           <img
             src={navTitleVector}
             className={isHome ? "pt-2" : ""}
             alt="5R Photo Lab"
           />
-          <button
+
+          {/* <button
             className={`absolute right-1 ${isHome ? "bottom-2" : "bottom-5.5"}`}
             onClick={() => navigate("/cart")}
+          > */}
+          <button
+            type="button"
+            className={`absolute right-1 ${isHome ? "bottom-2" : "bottom-5.5"}`}
+            onClick={openCart}
+            aria-label="Open shopping cart"
           >
             <img src={cartIcon} alt="Shopping Cart" className='w-[30px] h-[30px]' />
 
