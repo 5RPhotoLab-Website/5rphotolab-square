@@ -1,30 +1,39 @@
-import ItemCounter from './ItemCounter';
-import deleteIcon from '../assets/itemdetails/deleteIcon.svg';
-import { useNavigate } from 'react-router-dom';
-import { useState } from 'react';
 
+import ItemCounter from "./ItemCounter";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
-const ItemCart = ({ product, addProduct, removeProduct }) => {
+const ItemCart = ({
+    product,
+    addProduct,
+    removeProduct,
+    disabled = false
+}) => {
     const navigate = useNavigate();
-    // const [updating, setUpdating] = useState(false);
-    // This is the total for this specific cart row (ie. unit price (catalogPrice + modifiers) * quantity)
-    const lineTotal = (product.unitPrice * product.quantity).toFixed(2);
+    const [updating, setUpdating] = useState(false);
 
-    // -----------------------------------------
-    // MODIFIERS
-    // -----------------------------------------
-    const modifiers = product.modifiers || {};
+    const isBusy = updating || disabled;
 
-    const modifierEntries = Object.entries(modifiers).filter(
-        ([key, value]) =>
-            value !== undefined &&
-            value !== null &&
-            value !== "" &&
-            value !== "merch"
-    );
+    const lineTotal = (
+        Number(product.unitPrice) * Number(product.quantity)
+    ).toFixed(2);
+
+    const modifierEntries = Object.entries(product.modifiers || {})
+        .filter(
+            ([key, value]) =>
+                value !== undefined &&
+                value !== null &&
+                value !== "" &&
+                value !== "merch"
+        )
+        .sort(
+            ([, a], [, b]) =>
+                (a?.sortOrder ?? Infinity) -
+                (b?.sortOrder ?? Infinity)
+        );
 
     const handleIncrease = async () => {
-        if (updating) return;
+        if (isBusy) return;
 
         setUpdating(true);
 
@@ -39,7 +48,7 @@ const ItemCart = ({ product, addProduct, removeProduct }) => {
     };
 
     const handleDecrease = async () => {
-        if (updating || product.quantity <= 1) return;
+        if (isBusy) return;
 
         setUpdating(true);
 
@@ -56,49 +65,58 @@ const ItemCart = ({ product, addProduct, removeProduct }) => {
     return (
         <div className="mt-8">
             <div className="flex justify-between">
-                <div className="tracking-wider cursor-pointer" onClick={() => navigate(`/products/get/${product.product_id}`)}>
-                    <p className='font-atkinson-bold text-[12px] md:text-[0.8vw]'>{product.name}</p>
-                    <p className='font-atkinson-regular text-[12px] md:text-[0.8vw]'>{product.quantity > 1
-                        ? `$${(product.catalogPrice)} × ${product.quantity} `
-                        : `$${(product.catalogPrice)}`}</p>
+                <div
+                    className="tracking-wider cursor-pointer"
+                    onClick={() =>
+                        navigate(`/products/get/${product.product_id}`)
+                    }
+                >
+                    <p className="font-atkinson-bold text-[12px] md:text-[0.8vw]">
+                        {product.name}
+                    </p>
+
+                    <p className="font-atkinson-regular text-[12px] md:text-[0.8vw]">
+                        {product.quantity > 1
+                            ? `$${product.catalogPrice} × ${product.quantity}`
+                            : `$${product.catalogPrice}`}
+                    </p>
                 </div>
-                <p className="text-[var(--color-pink)] font-atkinson-bold text-[12px] md:text-[0.8vw] tracking-wider">${lineTotal}</p>
+
+                <p className="text-[var(--color-pink)] font-atkinson-bold text-[12px] md:text-[0.8vw] tracking-wider">
+                    ${lineTotal}
+                </p>
             </div>
 
-            <div className='flex mt-3 space-x-7'>
-                <div className='flex flex-col items-center -space-y-6'>
-                    <img src={product.imageUrl} alt={product.name} className="w-[110px] h-[110px] cursor-pointer" onClick={() => navigate(`/products/get/${product.product_id}`)} />
+            <div className="flex mt-3 space-x-7">
+                <div className="flex flex-col items-center -space-y-6">
+                    <img
+                        src={product.imageUrl}
+                        alt={product.name}
+                        className="w-[110px] h-[110px] cursor-pointer"
+                        onClick={() =>
+                            navigate(`/products/get/${product.product_id}`)
+                        }
+                    />
+
                     <ItemCounter
                         quantity={product.quantity}
-                        onIncrease={() =>
-                            addProduct({ ...product, quantity: 1 })
-                        }
-                        onDecrease={() =>
-                            addProduct({ ...product, quantity: -1 })
-                        }
-                        // disabled={updating}
-                        // onIncrease={handleIncrease}
-                        // onDecrease={handleDecrease}
+                        onIncrease={handleIncrease}
+                        onDecrease={handleDecrease}
+                        disabled={isBusy}
                     />
                 </div>
 
-                <div className='flex flex-col'>
+                <div className="flex flex-col">
                     {modifierEntries.map(([key, modifier]) => {
                         const value = modifier?.name ?? modifier;
-                        const priceAdd = parseFloat(modifier?.priceAdd || 0);
+                        const priceAdd = parseFloat(
+                            modifier?.priceAdd || 0
+                        );
 
                         let title = key;
 
-                        if (
-                            key.trim().toLowerCase() === "physical copies" ||
-                            key.trim().toLowerCase() === "save my negatives"
-                        ) {
-                            title = `${key} - INVOICE LATER`;
-                        }
-
                         return (
                             <div key={key} className="mt-1">
-
                                 <h1 className="font-atkinson-bold text-[12px] md:text-[0.8vw] tracking-wider text-[var(--color-pink)] uppercase">
                                     {title}
                                 </h1>
@@ -107,21 +125,15 @@ const ItemCart = ({ product, addProduct, removeProduct }) => {
                                     {value}
 
                                     {priceAdd > 0 &&
-                                        ` (+$${priceAdd.toFixed(2)})`
-                                    }
+                                        ` (+$${priceAdd.toFixed(2)})`}
                                 </p>
-
                             </div>
                         );
                     })}
                 </div>
             </div>
-            {/* <div className='flex justify-end'>
-                <img src={deleteIcon} alt="Delete Item" className="w-[12px] h-[13px] mt-2 cursor-pointer" onClick={() => removeProduct(product.product_id, product.modifiers)} />
-            </div> */}
         </div>
-    )
-}
+    );
+};
 
 export default ItemCart;
-

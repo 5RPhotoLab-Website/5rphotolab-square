@@ -6,15 +6,21 @@ const OrderSummaryItem = ({ cart }) => {
                     product.unitPrice * product.quantity
                 ).toFixed(2);
 
-                const modifiers = product.modifiers || {};
 
-                const modifierEntries = Object.entries(modifiers).filter(
-                    ([key, value]) =>
-                        value !== undefined &&
-                        value !== null &&
-                        value !== "" &&
-                        value !== "merch"
-                );
+                const modifierEntries = Object.entries(product.modifiers || {})
+                    .filter(
+                        ([key, value]) =>
+                            value !== undefined &&
+                            value !== null &&
+                            value !== "" &&
+                            value !== "merch"
+                    )
+                    .sort(
+                        ([, a], [, b]) =>
+                            (a?.sortOrder ?? Infinity) -
+                            (b?.sortOrder ?? Infinity)
+                    );
+
 
                 return (
                     <div

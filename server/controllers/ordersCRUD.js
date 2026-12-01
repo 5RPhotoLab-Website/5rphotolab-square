@@ -199,23 +199,6 @@ const payOrder = async (req, res) => {
         //
         // Build Square line items
         //
-        // const lineItems = products.map(product => {
-        //     const squareModifiers = Object.values(product.modifiers || {})
-        //         .filter(modifier => modifier?.modifierId)
-        //         .map(modifier => ({
-        //             catalogObjectId: modifier.modifierId
-        //         }));
-
-        //     return {
-        //         catalogObjectId: product.variation_id,
-        //         quantity: String(product.quantity),
-        //         ...(squareModifiers.length > 0
-        //             ? { modifiers: squareModifiers }
-        //             : {})
-        //     };
-        // });
-
-
         const lineItems = products.map(product => {
             const squareModifiers = Object.values(
                 product.modifiers || {}
@@ -405,54 +388,6 @@ const payOrder = async (req, res) => {
         // STEP 2: Create Square Order
         // ---------------------------------------------------------
         //
-        // const orderResponse = await squareClient.orders.create({
-
-        //     idempotencyKey: squareOrderIdempotencyKey,
-
-        //     order: {
-        //         locationId: squareEnv.locationId,
-        //         lineItems,
-        //         ...(isNY
-        //             ? {
-        //                 taxes: [
-        //                     {
-        //                         uid: "NY-SALES-TAX",
-        //                         name: "Sales Tax",
-        //                         percentage: "8.875",
-        //                         scope: "ORDER"
-        //                     }
-        //                 ]
-        //             }
-        //             : {}),
-        //         ...(verifiedDiscount?.catalogDiscountId
-        //             ? {
-        //                 discounts: [
-        //                     {
-        //                         uid: "checkout-discount",
-        //                         catalogObjectId: verifiedDiscount.catalogDiscountId,
-        //                         scope: "ORDER"
-        //                     }
-        //                 ]
-        //             }
-        //             : {}),
-        //         metadata: notes ? { customer_notes: notes } : undefined,
-        //         fulfillments: [{
-        //             type: "SHIPMENT",
-        //             note: notes || undefined,
-        //             shipmentDetails: {
-        //                 recipient: {
-        //                     emailAddress: email,
-        //                     phoneNumber:
-        //                         phone_number || undefined,
-        //                     displayName:
-        //                         full_name || email,
-        //                     address: recipientAddress
-        //                 }
-        //             },
-        //         }]
-        //     }
-
-        // });
 
         const hasDiscount = Boolean(
             verifiedDiscount?.catalogDiscountId
@@ -845,46 +780,6 @@ const payOrder = async (req, res) => {
         // If Square already charged the customer, DO NOT tell
         // the frontend that the payment definitely failed.
         //
-        // if (payment?.id) {
-        //     //
-        //     // We know Square returned a payment.
-        //     // The payment exists, so keep the local order
-        //     // recoverable.
-        //     //
-        //     try {
-        //         await client.query(
-        //             `
-        //             UPDATE orders
-        //             SET
-        //                 payment_status = $1,
-        //                 square_payment_id = $2,
-        //                 square_receipt_url = $3,
-        //                 updated_at = NOW()
-        //             WHERE id = $4
-        //             `,
-        //             [
-        //                 payment.status || "COMPLETED",
-        //                 payment.id,
-        //                 payment.receiptUrl || null,
-        //                 localOrder?.id
-        //             ]
-        //         );
-        //     } catch (dbError) {
-        //         console.error(
-        //             "CRITICAL: Square payment succeeded but DB update failed:",
-        //             dbError
-        //         );
-        //     }
-
-        //     return res.status(200).json({
-        //         success: true,
-        //         paymentReceived: true,
-        //         orderId: localOrder?.id,
-        //         paymentId: payment.id,
-        //         message: "Payment received. Your order is being processed."
-        //     });
-        // }
-
         if (payment?.id) {
             const paymentCompleted =
                 payment.status === "COMPLETED";

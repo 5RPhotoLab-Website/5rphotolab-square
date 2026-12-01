@@ -9,7 +9,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const ProductDetailsPage = ({ products, merchandiseProducts }) => {
     const { id } = useParams();
-    const { addProduct, openCart } = useCart();
+    const { addProduct, openCart, isCartUpdating, cartNeedsSync } = useCart();
     const navigate = useNavigate();
     const [isAdded, setIsAdded] = useState(false);
     const [product, setProduct] = useState(null);
@@ -175,7 +175,7 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
     // ADD TO CART
     // -----------------------------------------
     const handleAddToCart = async () => {
-        if (!product) return;
+        if (!product || isCartUpdating || cartNeedsSync) return;
 
         const saveNegativesGroup = product.modifiers?.find(
             group => group.listName?.trim().toLowerCase() === "save my negatives"
@@ -204,7 +204,7 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
         // Build modifiers from the currently selected options.
         const modifiers = {};
 
-        product.modifiers?.forEach((group) => {
+        product.modifiers?.forEach((group, index) => {
             const selectedName = selected[group.listName];
 
             if (!selectedName) return;
@@ -220,6 +220,7 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
                 modifierId: selectedChoice.id,
                 name: selectedChoice.name,
                 priceAdd: parseFloat(selectedChoice.priceAdd || 0),
+                sortOrder: index,
             };
         });
 
@@ -240,12 +241,26 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
         };
 
         // Add to your actual cart
-        const added = await addProduct(cartProduct);
+        console.time("Add to cart API");
+
+        // Start optimistic update
+        const addRequest = addProduct(cartProduct);
+
+        // Open drawer immediately
+        openCart();
+
+        // Wait for backend confirmation
+        const added = await addRequest;
 
         if (!added) {
             console.error("Product was not added to cart");
             return;
         }
+
+        setIsAdded(true);
+
+        console.timeEnd("Add to cart API");
+
 
         // ==========================================
         // META PIXEL - ADD TO CART
@@ -281,11 +296,6 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
                 ]
             });
         }
-
-        setIsAdded(true);
-
-        // Open cart drawer after successful addition
-        openCart();
 
         setTimeout(() => {
             setIsAdded(false);
@@ -326,8 +336,10 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
 
                         <div className="mt-8 flex justify-between">
                             <button
-                                className={`w-[13vw] py-[0.5vh] border-4 rounded-[10px] tracking-wider text-[0.8vw] font-atkinson-regular cursor-pointer ${isAdded ? "bg-white" : "bg-[var(--color-blue)]"}`}
+                                className={`w-[13vw] py-[0.5vh] border-4 rounded-[10px] tracking-wider text-[0.8vw] font-atkinson-regular cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed
+                                    ${isAdded ? "bg-white" : "bg-[var(--color-blue)]"}`}
                                 style={{ boxShadow: "0px 4px 0px rgba(33, 31, 34, 1)" }}
+                                disabled={isCartUpdating || cartNeedsSync}
                                 onClick={handleAddToCart}
                             >
                                 <span className={`font-atkinson-bold ${isAdded ? 'text-[var(--color-blue)]' : 'text-black'}`}>
@@ -419,16 +431,6 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
                         isProductType={true}
                     />
                 )}
-                {/* {product.modifiers?.map((modifierGroup) => (
-                    <OptionGroup
-                        key={modifierGroup.listName}
-                        title={modifierGroup.listName}
-                        modifierGroup={modifierGroup}
-                        selected={selected}
-                        setSelected={setSelected}
-                        showError={showNegativesError}
-                    />
-                ))} */}
                 {product.modifiers?.map((modifierGroup) => {
                     const isSaveNegatives =
                         modifierGroup.listName?.trim().toLowerCase() ===
@@ -472,11 +474,10 @@ const ProductDetailsPage = ({ products, merchandiseProducts }) => {
 
                         {/* Add to Cart */}
                         <button
-                            className={`flex-1 h-[42px] border-4 rounded-[10px] tracking-wider text-[13px] font-atkinson-regular ${isAdded ? 'bg-white' : 'bg-[var(--color-blue)]'
-                                }`}
-                            style={{
-                                boxShadow: "0px 4px 0px rgba(33, 31, 34, 1)"
-                            }}
+                            className={`flex-1 h-[42px] border-4 rounded-[10px] tracking-wider text-[13px] font-atkinson-regular disabled:opacity-60 disabled:cursor-not-allowed
+                                 ${isAdded ? 'bg-white' : 'bg-[var(--color-blue)]'}`}
+                            style={{ boxShadow: "0px 4px 0px rgba(33, 31, 34, 1)" }}
+                            disabled={isCartUpdating || cartNeedsSync}
                             onClick={handleAddToCart}
                         >
                             <span
