@@ -19,7 +19,7 @@ const CartDrawerApplePay = ({
     onProcessingChange,
     disabled = false
 }) => {
-    const { cart, sessionId, closeCart } = useCart();
+    const { cart, sessionId, closeCart, isCartUpdating, cartNeedsSync } = useCart();
     const navigate = useNavigate();
     const loaded = useSquare();
 
@@ -62,7 +62,7 @@ const CartDrawerApplePay = ({
 
     // Initialize Apple Pay whenever the cart total changes.
     useEffect(() => {
-        if (!loaded || estimatedTotal <= 0) return;
+        if (!loaded || estimatedTotal <= 0 || isCartUpdating || cartNeedsSync) return;
 
         let cancelled = false;
         let instance = null;
@@ -144,7 +144,7 @@ const CartDrawerApplePay = ({
             instance?.destroy?.();
         };
 
-    }, [loaded, subtotal, shippingFee, shippingRequired]);
+    }, [loaded, subtotal, shippingFee, shippingRequired, isCartUpdating, cartNeedsSync]);
 
     const getCookie = (name) => {
         const match = document.cookie

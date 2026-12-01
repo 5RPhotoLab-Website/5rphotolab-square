@@ -9,9 +9,19 @@ const CartDrawerItem = ({ product, disabled = false }) => {
     const isBusy = updating || removing || disabled;
 
     const lineTotal = Number(product.unitPrice) * Number(product.quantity);
-    const modifierEntries = Object.entries(product.modifiers || {}).filter(
-        ([key, value]) => value !== undefined && value !== null && value !== "" && value !== "merch"
-    );
+    const modifierEntries = Object.entries(product.modifiers || {})
+        .filter(
+            ([key, value]) =>
+                value !== undefined &&
+                value !== null &&
+                value !== "" &&
+                value !== "merch"
+        )
+        .sort(
+            ([, a], [, b]) =>
+                (a?.sortOrder ?? Infinity) -
+                (b?.sortOrder ?? Infinity)
+        );
 
     const handleIncrease = async () => {
         if (isBusy) return;

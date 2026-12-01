@@ -5,10 +5,9 @@ import { useNavigate } from "react-router-dom";
 import { useCart } from '../context/CartContext';
 import { getReturnShippingFee } from "../hooks/shipping.js";
 
-
 const YourCartPage = ({ merchandiseProducts }) => {
     const navigate = useNavigate();
-    const { cart, removeProduct, addProduct, sessionId } = useCart();
+    const { cart, removeProduct, addProduct, sessionId, isCartUpdating, cartNeedsSync, cartError, refreshCart } = useCart();
     const [notes, setNotes] = useState("");
     const [loading, setLoading] = useState(false);
     const [updating, setUpdating] = useState(false);
@@ -21,7 +20,7 @@ const YourCartPage = ({ merchandiseProducts }) => {
     const estimatedTotal = orderTotal + shippingFee;
 
     const handleUpdateProduct = async (product) => {
-        if (updatingRef.current || loading) return false;
+        if (updatingRef.current || loading || isCartUpdating || cartNeedsSync) return false;
 
         updatingRef.current = true;
         setUpdating(true);
@@ -35,7 +34,7 @@ const YourCartPage = ({ merchandiseProducts }) => {
     };
 
     const handleCheckout = async () => {
-        if (loading || updatingRef.current || cart.length === 0) return;
+        if (loading || updatingRef.current || isCartUpdating || cartNeedsSync || cart.length === 0) return;
 
         setLoading(true);
         setError(null);
@@ -46,6 +45,8 @@ const YourCartPage = ({ merchandiseProducts }) => {
 
     return (
         <div className="bg-[#F5F5F5]">
+            {cartError && <p role="alert" className="text-center text-red-600 py-2">{cartError}</p>}
+            {cartNeedsSync && !isCartUpdating && <button onClick={refreshCart} className="block mx-auto underline py-2">Refresh cart</button>}
             {/* Desktop */}
             <div className="hidden md:flex flex-col items-center justify-center max-w-[72vw] mx-auto pb-[35vh]">
                 {/* Header */}
@@ -76,6 +77,7 @@ const YourCartPage = ({ merchandiseProducts }) => {
                                         product={product}
                                         removeProduct={removeProduct}
                                         addProduct={handleUpdateProduct}
+                                        disabled={isCartUpdating || cartNeedsSync}
                                     />
                                 ))
                             )}
@@ -122,7 +124,7 @@ const YourCartPage = ({ merchandiseProducts }) => {
                                 className='w-[13vw] py-[0.5vh] border-4 rounded-[10px] bg-[var(--color-blue)] tracking-wider text-[0.8vw] font-atkinson-regular disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer'
                                 style={{ boxShadow: "0px 4px 0px rgba(33, 31, 34, 1)" }}
                                 onClick={handleCheckout}
-                                disabled={loading || updating || cart.length === 0}
+                                disabled={loading || updating || isCartUpdating || cartNeedsSync || cart.length === 0}
                             >
                                 <span className='font-atkinson-bold text-white'>
                                     {loading ? "Redirecting..." : updating ? "Updating cart..." : "Continue to payment"}
@@ -139,6 +141,8 @@ const YourCartPage = ({ merchandiseProducts }) => {
                     </div>
                 </div>
             </div>
+
+
 
 
 
@@ -167,6 +171,7 @@ const YourCartPage = ({ merchandiseProducts }) => {
                             product={product}
                             removeProduct={removeProduct}
                             addProduct={handleUpdateProduct}
+                            disabled={isCartUpdating || cartNeedsSync}
                         />
                     ))
                 )}
@@ -177,7 +182,7 @@ const YourCartPage = ({ merchandiseProducts }) => {
                         className='w-[55vw] h-[35px] border-4 rounded-[10px] bg-[var(--color-blue)] tracking-wider text-[12px] font-atkinson-regular disabled:opacity-50 disabled:cursor-not-allowed'
                         style={{ boxShadow: "0px 4px 0px rgba(33, 31, 34, 1)" }}
                         onClick={handleCheckout}
-                        disabled={loading || updating || cart.length === 0}
+                        disabled={loading || updating || isCartUpdating || cartNeedsSync || cart.length === 0}
                     >
                         <span className='font-atkinson-bold text-white'>
                             {loading ? "Redirecting..." : updating ? "Updating cart..." : "Continue to payment"}

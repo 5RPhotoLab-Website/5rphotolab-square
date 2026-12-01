@@ -11,7 +11,7 @@ import cashierTagIcon from '../assets/checkout/cashierTagIcon.svg';
 
 const MobileCheckout = ({
     cart,
-    checkoutTotal, 
+    checkoutTotal,
     total,
     estimatedTax,
     shippingFee,
@@ -58,6 +58,7 @@ const MobileCheckout = ({
         cardReady,
         applePayReady,
         loading,
+        cartBusy,
         handlePay,
         handleApplePay,
     } = payment;
@@ -207,7 +208,7 @@ const MobileCheckout = ({
                 <button
                     type="button"
                     onClick={handleApplePay}
-                    disabled={loading}
+                    disabled={loading || cartBusy}
                     className="
                         mb-6
                         mt-6
@@ -385,7 +386,7 @@ const MobileCheckout = ({
 
                 {/* Pay */}
                 <button
-                    disabled={loading || !cardReady}
+                    disabled={loading || cartBusy || !cardReady}
                     onClick={handlePay}
                     className="
                         mt-6

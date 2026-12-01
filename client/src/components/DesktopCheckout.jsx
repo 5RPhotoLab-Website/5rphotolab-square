@@ -14,7 +14,7 @@ const DesktopCheckout = ({ cart, checkoutTotal, total, estimatedTax, shippingFee
 
     const { shipping, setShipping, shippingRequired, mailingSameAsBilling, setMailingSameAsBilling } = shippingData;
 
-    const { cardRef, cardReady, applePayReady, loading, handlePay, handleApplePay } = payment;
+    const { cardRef, cardReady, applePayReady, loading, cartBusy, handlePay, handleApplePay } = payment;
 
     const { discountCode, setDiscountCode, discountAmount, appliedDiscount, setAppliedDiscount, discountLoading, discountError, setDiscountError, handleApplyDiscount, discountedTotal } = discount;
 
@@ -123,7 +123,7 @@ const DesktopCheckout = ({ cart, checkoutTotal, total, estimatedTax, shippingFee
                 <button
                     type="button"
                     onClick={handleApplePay}
-                    disabled={loading}
+                    disabled={loading || cartBusy}
                     className="w-full rounded-[10px] bg-[#211F22] text-white text-[1.25vw] font-atkinson-bold tracking-widest py-3 flex items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                     {loading ? (
@@ -292,7 +292,7 @@ const DesktopCheckout = ({ cart, checkoutTotal, total, estimatedTax, shippingFee
 
             {/* Pay Button */}
             <button
-                disabled={loading || !cardReady}
+                disabled={loading || cartBusy || !cardReady}
                 onClick={handlePay}
                 className="mt-14 mb-8 w-full rounded-xl bg-[var(--color-blue)] border-black border-4 text-white py-2 text-[1.25vw] font-atkinson-bold tracking-widest hover:bg-gray-800 transition cursor-pointer"
                 style={{

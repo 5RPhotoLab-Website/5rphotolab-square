@@ -16,7 +16,7 @@ const locationId = import.meta.env.VITE_SQUARE_PROD_LOCATION_ID;
 // const appId = import.meta.env.VITE_SQUARE_SANDBOX_APP_ID;
 // const locationId = import.meta.env.VITE_SQUARE_SANDBOX_LOCATION_ID;
 export default function CheckoutPage({ merchandiseProducts }) {
-    const { cart, sessionId } = useCart();
+    const { cart, sessionId, isCartUpdating, cartNeedsSync, cartError, refreshCart } = useCart();
     const navigate = useNavigate();
     const loaded = useSquare();
     const cardRef = useRef(null);
@@ -379,6 +379,7 @@ export default function CheckoutPage({ merchandiseProducts }) {
 
 
     const handlePay = async () => {
+        if (isCartUpdating || cartNeedsSync || !cart.length) return;
         setLoading(true);
         setSubmitted(true);
         setError("");
@@ -570,6 +571,7 @@ export default function CheckoutPage({ merchandiseProducts }) {
     };
 
     const handleApplePay = async () => {
+        if (isCartUpdating || cartNeedsSync || !cart.length) return;
         setLoading(true);
         setError("");
 
@@ -832,13 +834,15 @@ export default function CheckoutPage({ merchandiseProducts }) {
     const contact = { fullName, setFullName, phoneNumber, setPhoneNumber, email, setEmail };
     const billingData = { billing, setBilling };
     const shippingData = { shipping, setShipping, shippingRequired, mailingSameAsBilling, setMailingSameAsBilling };
-    const payment = { cardRef, cardReady, applePayReady, loading, handlePay, handleApplePay };
+    const payment = { cardRef, cardReady, applePayReady, loading, cartBusy: isCartUpdating || cartNeedsSync || !cart.length, handlePay, handleApplePay };
     const discount = { discountCode, setDiscountCode, discountAmount, appliedDiscount, setAppliedDiscount, discountLoading, discountError, setDiscountError, handleApplyDiscount, discountedTotal };
     const checkoutProps = { cart, checkoutTotal, total, estimatedTax, shippingFee, orderSummaryOpen, setOrderSummaryOpen, notes, setNotes, contact, billingData, shippingData, payment, discount, submitted, fieldClass };
 
     return (
         <>
             <div className="pt-5">
+                {cartError && <p role="alert" className="text-red-600 text-center">{cartError}</p>}
+                {cartNeedsSync && !isCartUpdating && <button onClick={refreshCart} className="block mx-auto underline">Refresh cart</button>}
                 {isDesktop ? (
                     <DesktopCheckout {...checkoutProps} />
                 ) : (
