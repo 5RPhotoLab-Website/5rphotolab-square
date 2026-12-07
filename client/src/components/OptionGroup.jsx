@@ -20,15 +20,10 @@ const OptionGroup = ({
             return;
         }
 
-
-        // Normal Square modifier
-        const isSelected =
-            selected[modifierGroup.listName] === option.name;
-
+        // Always keep one option selected.
         setSelected(prev => ({
             ...prev,
-            [modifierGroup.listName]:
-                isRequired ? option.name : (isSelected ? null : option.name)
+            [modifierGroup.listName]: option.name
         }));
     };
 
@@ -134,7 +129,7 @@ const OptionGroup = ({
                         role="alert"
                         className="text-red-500 font-atkinson-bold text-[12px] mt-3"
                     >
-                        * Please select Yes or No before adding to cart.
+                        * Please select No or Yes before adding to cart.
                     </p>
                 )}
 
