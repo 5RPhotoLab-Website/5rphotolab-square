@@ -15,7 +15,7 @@ export const requiresReturnShipping = (cart = [], merchandiseProducts = []) => {
         }
 
         const saveNegatives = Object.entries(modifiers).find(
-            ([name]) => name.trim().toLowerCase() === "save my negatives"
+            ([name]) => name.trim().toLowerCase() === "ship my negatives back"
         )?.[1];
 
         const physicalCopies = Object.entries(modifiers).find(

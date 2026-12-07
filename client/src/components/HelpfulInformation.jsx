@@ -31,6 +31,10 @@ const HelpfulInformation = ({ page, product }) => {
                         <p className='font-atkinson-regular text-[0.8vw] tracking-wider mt-[0.5vh]'>
                             {product.description || "No description available for this product."}
                         </p>
+
+                        <p className='font-atkinson-regular text-[0.8vw] tracking-wider mt-[0.5vh]'>
+                            If you want your negatives returned to you or order prints, a flat shipping rate of $5.99 will be added at checkout. 
+                        </p>
                     </>
                 ) : (
                     <>
@@ -120,6 +124,10 @@ const HelpfulInformation = ({ page, product }) => {
 
                         <p className='font-atkinson-regular text-[12px] tracking-wider'>
                             {product.description || "No description available for this product."}
+                        </p>
+                        <p className='font-atkinson-regular text-[12px] tracking-wider'>
+                            If you want your negatives returned to you or order prints, a flat shipping rate of $5.99 will be added at checkout. 
+                            Note: 5R does not offer ECN-2 or E-6 processing at this time. If in doubt about what sort of film you have, please reach out to us before sending!
                         </p>
                     </>
                 ) : (
