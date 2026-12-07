@@ -57,14 +57,14 @@ const OrderedConfirmationItems = ({ items }) => {
 
                                     let title = key;
 
-                                    if (
-                                        key.trim().toLowerCase() ===
-                                        "physical copies" ||
-                                        key.trim().toLowerCase() ===
-                                        "save my negatives"
-                                    ) {
-                                        title = `${key} - INVOICE LATER`;
-                                    }
+                                    // if (
+                                    //     key.trim().toLowerCase() ===
+                                    //     "physical copies" ||
+                                    //     key.trim().toLowerCase() ===
+                                    //     "ship my negatives back"
+                                    // ) {
+                                    //     title = `${key} - INVOICE LATER`;
+                                    // }
 
                                     return (
                                         <div

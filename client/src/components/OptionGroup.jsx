@@ -7,7 +7,7 @@ const OptionGroup = ({
     isProductType = false,
     showError = false
 }) => {
-    const isRequired = modifierGroup?.listName?.trim().toLowerCase() === "save my negatives";
+    const isRequired = modifierGroup?.listName?.trim().toLowerCase() === "ship my negatives back";
 
     const options = modifierGroup?.choices || [];
 
@@ -129,7 +129,7 @@ const OptionGroup = ({
                         role="alert"
                         className="text-red-500 font-atkinson-bold text-[12px] mt-3"
                     >
-                        * Please select No or Yes before adding to cart.
+                        * Please select YES or NO before adding to cart.
                     </p>
                 )}
 

@@ -85,17 +85,6 @@ const OrderSummaryItem = ({ cart }) => {
                                         modifier?.priceAdd || 0
                                     );
 
-                                    // let title = key;
-
-                                    // if (
-                                    //     key.trim().toLowerCase() ===
-                                    //         "physical copies" ||
-                                    //     key.trim().toLowerCase() ===
-                                    //         "save my negatives"
-                                    // ) {
-                                    //     title = `${key} - INVOICE LATER`;
-                                    // }
-
                                     return (
                                         <div key={key}>
                                             <h1 className="
