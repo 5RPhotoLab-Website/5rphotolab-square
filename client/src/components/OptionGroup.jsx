@@ -99,6 +99,11 @@ const OptionGroup = ({
 
                 <h1 className="font-atkinson-bold text-[var(--color-pink)] text-[0.8vw] tracking-wider mt-5 uppercase">
                     {title}
+                    {isProductType && (
+                        <span className="text-red-500 ml-2 font-atkinson-bold normal-case">
+                            (No E-6 and no ECN-2)
+                        </span>
+                    )}
                     {isRequired && (
                         <span className="text-red-500 ml-2 lowercase">
                             * required
@@ -116,6 +121,11 @@ const OptionGroup = ({
 
                 <h1 className="font-atkinson-bold text-[var(--color-pink)] text-[12px] tracking-wider mt-5 uppercase">
                     {title}
+                    {isProductType && (
+                        <span className="text-red-500 ml-2 font-atkinson-bold normal-case">
+                            (No E-6 and no ECN-2)
+                        </span>
+                    )}
                     {isRequired && (
                         <span className="text-red-500 ml-2 lowercase">
                             * required
