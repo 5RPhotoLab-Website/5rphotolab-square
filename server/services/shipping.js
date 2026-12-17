@@ -19,7 +19,7 @@ export const requiresShipping = (
 
         const negatives = Object.entries(modifiers).find(
             ([name]) =>
-                name.trim().toLowerCase() === "save my negatives"
+                name.trim().toLowerCase() === "ship my negatives back"
         )?.[1];
 
         const prints = Object.entries(modifiers).find(
