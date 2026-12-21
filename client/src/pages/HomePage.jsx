@@ -61,27 +61,19 @@ const HomePage = () => {
                         </div>
                     </div>
                 </div>
-
-                {/* idea for future design modifications */}
-                {/* <div>
-                    <img
-                        src={globe}
-                        alt="Map"
-                        className="absolute left-[70%] top-0  z-0 pointer-events-none w-[50vw]"
-                    />
-                </div> */}
             </div>
 
 
             {/* Mobile */}
             <div className="md:hidden flex flex-col items-center p-2">
                 <div className=' relative w-[92vw] border-4 rounded-[10px] flex flex-col items-center mt-4 bg-[var(--color-white)]' style={{ boxShadow: "0px 4px 0px rgba(0, 0, 0, 1)" }}>
-                    <button className='max-w-full px-[6vw] py-1 border-4 rounded-[10px] font-atkinson-bold text-[20px] bg-[var(--color-yellow)] mt-3 tracking-wider' style={{ boxShadow: "0px 4px 0px rgba(0, 0, 0, 1)" }}>EXPERT FILM SERVICES<br />PRO DEVELOP AND SCAN<br />BOUTIQUE EXPERIENCE</button>
+                    <button className='max-w-full px-[6vw] py-1 border-4 rounded-[10px] font-atkinson-bold text-[20px] bg-[var(--color-yellow)] mt-3 tracking-wider' style={{ boxShadow: "0px 4px 0px rgba(0, 0, 0, 1)" }}>
+                        EXPERT FILM SERVICES<br />PRO DEVELOP AND SCAN<br />BOUTIQUE EXPERIENCE
+                    </button>
                     <div className='flex justify-between items-center mt-4 '>
                         <img src={filmyOnlyIconVector} alt="Filmy Icon" className='w-[30vw] mb-2' />
-                        {/* <img src={filmyOnlyIcon} alt="Filmy Icon" className='w-[88px] h-[88px] mb-2' /> */}
                         <p className='font-atkinson-bold text-[10px] tracking-wider text-left w-[199px] leading-4.5 mb-2'>
-                            5R Photo Lab processes C-41 color and B&W film in 35mm, 120, 110, APS, and disposable cameras, offering digital files and prints. We digitize old negatives, slides, and photos. And yes, 5R Photo Lab sells film! </p>
+                            5R Photo Lab processes C-41 color and B&W film in 35mm, 120, 110, APS, and disposable cameras, offering digital files and prints. We digitize old negatives, slides, and photos. And yes, 5R Photo Lab sells film! </p>
                     </div>
                 </div>
 

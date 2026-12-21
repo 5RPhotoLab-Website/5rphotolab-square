@@ -27,10 +27,6 @@ const NavMobileLayout = ({ products, colorProducts, merchandiseProducts }) => {
             alt="5R Photo Lab"
           />
 
-          {/* <button
-            className={`absolute right-1 ${isHome ? "bottom-2" : "bottom-5.5"}`}
-            onClick={() => navigate("/cart")}
-          > */}
           <button
             type="button"
             className={`absolute right-1 ${isHome ? "bottom-2" : "bottom-5.5"}`}
@@ -48,6 +44,10 @@ const NavMobileLayout = ({ products, colorProducts, merchandiseProducts }) => {
         </div>
 
         <p className='text-[3.6vw] font-atkinson-bold tracking-wider text-center mt-1'>HEAVEN FOR LIGHTS, SHADOWS AND MEMORIES</p>
+        <div className='max-w-full px-[6vw] py-1 border-4 rounded-[10px] font-atkinson-bold text-[3.6vw] mt-3 tracking-wider' style={{ boxShadow: "0px 4px 0px rgba(0, 0, 0, 1)" }}>
+              WINTER BREAK: the lab closed December 23rd at 8 PM and reopens January 2nd at 10 AM. <br/>
+              Mail-in orders will be held safely at our local post office.
+        </div>
         <div className='flex relative justify-between mt-5 p-2'>
           <button className="w-[20vw] py-1 border-3 rounded-[10px] bg-[var(--color-orange)] tracking-wider text-[2.889vw]  flex items-center justify-center" style={{ boxShadow: "0px 4px 0px rgba(0, 0, 0, 1)" }}
             onClick={() => navigate("/")}>HOME</button>
