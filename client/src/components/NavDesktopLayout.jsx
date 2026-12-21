@@ -51,7 +51,7 @@ const NavDesktopLayout = ({ products, colorProducts, merchandiseProducts }) => {
                     <p className="text-[0.9vw] font-atkinson-bold tracking-wider mt-1 -ml-2">
                         HEAVEN FOR LIGHTS, SHADOWS AND MEMORIES
                     </p>
-                    <div className='max-w-full  py-1 border-4 rounded-[10px] text-center font-atkinson-bold text-[0.9vw] mt-3 tracking-wider bg-[var(--color-yellow)]' style={{ boxShadow: "0px 4px 0px rgba(0, 0, 0, 1)" }}>
+                    <div className='max-w-full px-[2vw] py-1 border-4 rounded-[10px] text-center font-atkinson-bold text-[0.9vw] mt-3 tracking-wider bg-[var(--color-yellow)]' style={{ boxShadow: "0px 4px 0px rgba(0, 0, 0, 1)" }}>
                         WINTER BREAK: the lab closes December 23rd at 8 PM and reopens January 2nd at 10 AM. 
                         Mail-in orders will be held safely at our local post office.
                     </div>
